@@ -1,4 +1,8 @@
 Procedure BeforeWrite(Cancel)
+    If DataExchange.Load Then
+        Return;
+    EndIf;
+
     ИнвентарныйНомер = TrimAll(ИнвентарныйНомер);
     If Not ValueIsFilled(ИнвентарныйНомер) Then
         Message("Заполните инвентарный номер оборудования.");
