@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdclass:InformationRegister xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="ade197ba-472c-44cb-b592-19bd1ec94a07">
+  <producedTypes>
+    <selectionType typeId="a5314712-462f-40b2-b8b7-1d16333f24d9" valueTypeId="b07ab467-2909-4371-8fc4-854812a95db0" />
+    <listType typeId="295a5cb7-b270-4649-b88a-d5e6ae6f35f6" valueTypeId="33234481-d95a-439f-8fb2-9089e7c2d250" />
+    <managerType typeId="a50e4de5-1ec2-42f8-a738-7e5e5a6cbe66" valueTypeId="0d8f0555-47a0-48e6-b214-ac7d697fc79b" />
+    <recordSetType typeId="9bd1fccf-c454-4b76-b13b-cefe7f3560ea" valueTypeId="1729976c-10b7-4a61-9076-14ec9313106a" />
+    <recordKeyType typeId="2488756a-7318-4556-9713-da7c1dc70935" valueTypeId="e8ec4a76-d39c-4791-807c-3fd903d9c6a9" />
+    <recordType typeId="50912b4e-1109-48ac-9cd2-a65317d1be91" valueTypeId="9ab0745f-5803-4a45-8c47-a7066c7d86c2" />
+    <recordManagerType typeId="fd930fc8-5714-49f7-ab19-bcaa9f8a8319" valueTypeId="8c96071a-b283-4acf-9c2f-30c6e00317cb" />
+  </producedTypes>
+  <name>ВремяВыполненияЗаявок</name>
+  <synonym>
+    <key>en</key>
+    <value>ВремяВыполненияЗаявок</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <writeMode>RecorderSubordinate</writeMode>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <dimensions uuid="fb9a6ab5-ebac-4e62-8437-a22d70b4b2bc">
+    <name>Заявка</name>
+    <synonym>
+      <key>en</key>
+      <value>Заявка</value>
+    </synonym>
+    <type>
+      <types>DocumentRef.ЗаявкаНаРемонт</types>
+    </type>
+  </dimensions>
+  <dimensions uuid="4f689169-f534-406e-b31f-5133e43bc2f1">
+    <name>Исполнитель</name>
+    <synonym>
+      <key>en</key>
+      <value>Исполнитель</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Сотрудники</types>
+    </type>
+  </dimensions>
+  <resources uuid="35aa1c32-0ea5-467c-9e95-a537011eec0d">
+    <name>ВремяВЧасах</name>
+    <synonym>
+      <key>en</key>
+      <value>ВремяВЧасах</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <scale>2</scale>
+      </numberQualifiers>
+    </type>
+  </resources>
+</mdclass:InformationRegister>

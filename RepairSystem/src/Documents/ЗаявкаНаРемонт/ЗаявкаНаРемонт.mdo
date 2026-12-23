@@ -113,4 +113,5 @@
       </numberQualifiers>
     </type>
   </attributes>
+  <registerRecords>InformationRegister.ВремяВыполненияЗаявок</registerRecords>
 </mdclass:Document>
