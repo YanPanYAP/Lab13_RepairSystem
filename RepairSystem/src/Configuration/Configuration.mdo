@@ -44,6 +44,9 @@
   <catalogs>Catalog.Сотрудники</catalogs>
   <documents>Document.ЗаявкаНаРемонт</documents>
   <enums>Enum.СтатусыРемонта</enums>
-  <informationRegisters>InformationRegister.СтатусыЗаявок</informationRegisters>
+  <reports>Report.ЗагруженностьРемонтнойСлужбы</reports>
   <informationRegisters>InformationRegister.ВремяВыполненияЗаявок</informationRegisters>
+  <informationRegisters>InformationRegister.СтатусыЗаявок</informationRegisters>
+  <reports>Report.РейтингНеисправностей</reports>
+  <version>1.0.0.0</version>
 </mdclass:Configuration>

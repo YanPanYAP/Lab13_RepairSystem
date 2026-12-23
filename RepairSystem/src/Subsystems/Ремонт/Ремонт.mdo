@@ -9,4 +9,9 @@
   <content>Catalog.Оборудование</content>
   <content>Catalog.ВидыНеисправностей</content>
   <content>Catalog.Сотрудники</content>
+  <content>Document.ЗаявкаНаРемонт</content>
+  <content>InformationRegister.СтатусыЗаявок</content>
+  <content>InformationRegister.ВремяВыполненияЗаявок</content>
+  <content>Report.ЗагруженностьРемонтнойСлужбы</content>
+  <content>Report.РейтингНеисправностей</content>
 </mdclass:Subsystem>
