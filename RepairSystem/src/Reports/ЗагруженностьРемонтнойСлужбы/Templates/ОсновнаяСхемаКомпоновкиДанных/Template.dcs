@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<dataSource>
 		<name>DataSource1</name>
 		<dataSourceType>Local</dataSourceType>
@@ -9,22 +9,10 @@
 		<field xsi:type="DataSetFieldField">
 			<dataPath>Исполнитель</dataPath>
 			<field>Исполнитель</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Исполнитель</v8:content>
-				</v8:item>
-			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>ВсегоЗаявок</dataPath>
 			<field>ВсегоЗаявок</field>
-			<title xsi:type="v8:LocalStringType">
-				<v8:item>
-					<v8:lang>en</v8:lang>
-					<v8:content>Всего заявок</v8:content>
-				</v8:item>
-			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>ВРаботе</dataPath>
@@ -58,29 +46,20 @@
 		</field>
 		<dataSource>DataSource1</dataSource>
 		<query>SELECT Requests.Исполнитель AS Исполнитель, COUNT(Requests.Ref) AS ВсегоЗаявок, SUM(CASE WHEN Requests.Статус = VALUE(Enum.СтатусыРемонта.ВРаботе) THEN 1 ELSE 0 END) AS ВРаботе, SUM(CASE WHEN Requests.Статус = VALUE(Enum.СтатусыРемонта.Выполнена) THEN 1 ELSE 0 END) AS Выполнено, SUM(ISNULL(TimeRecords.ВремяВЧасах, 0)) AS ЗатраченоЧасов
-FROM Document.ЗаявкаНаРемонт AS Requests LEFT JOIN InformationRegister.ВремяВыполненияЗаявок AS TimeRecords ON Requests.Ref = TimeRecords.Заявка WHERE Requests.Posted AND NOT Requests.DeletionMark GROUP BY Requests.Исполнитель</query>
+FROM Document.ЗаявкаНаРемонт AS Requests LEFT JOIN InformationRegister.ВремяВыполненияЗаявок AS TimeRecords ON Requests.Ref = TimeRecords.Заявка WHERE Requests.Posted AND NOT Requests.DeletionMark
+AND Requests.Date &gt;= &amp;НачалоПериода
+AND Requests.Date &lt;= ENDOFPERIOD(&amp;КонецПериода, DAY)
+GROUP BY Requests.Исполнитель</query>
 	</dataSet>
+	<parameter><name>НачалоПериода</name><title xsi:type="v8:LocalStringType"><v8:item><v8:lang>en</v8:lang><v8:content>Начало периода</v8:content></v8:item></title><valueType><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></valueType><value xsi:type="xs:dateTime">1900-01-01T00:00:00</value></parameter>
+	<parameter><name>КонецПериода</name><title xsi:type="v8:LocalStringType"><v8:item><v8:lang>en</v8:lang><v8:content>Конец периода</v8:content></v8:item></title><valueType><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></valueType><value xsi:type="xs:dateTime">2999-12-31T00:00:00</value></parameter>
 	<settingsVariant>
 		<dcsset:name>Default</dcsset:name>
 		<dcsset:presentation xsi:type="xs:string">Default</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
-			<dcsset:selection>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Исполнитель</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ВсегоЗаявок</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ВРаботе</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Выполнено</dcsset:field>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>ЗатраченоЧасов</dcsset:field>
-				</dcsset:item>
-			</dcsset:selection>
+			<dcsset:selection><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Исполнитель</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>ВсегоЗаявок</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>ВРаботе</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Выполнено</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>ЗатраченоЧасов</dcsset:field></dcsset:item></dcsset:selection>
+			<dcsset:filter><dcsset:item xsi:type="dcsset:FilterItemComparison"><dcsset:use>false</dcsset:use><dcsset:left xsi:type="dcscor:Field">Исполнитель</dcsset:left><dcsset:comparisonType>Equal</dcsset:comparisonType><dcsset:right xsi:type="cfg:CatalogRef.Сотрудники">00000000-0000-0000-0000-000000000000</dcsset:right><dcsset:viewMode>QuickAccess</dcsset:viewMode><dcsset:userSettingID>c0582495-db11-49aa-8902-0f93b4796213</dcsset:userSettingID></dcsset:item></dcsset:filter>
+			<dcsset:dataParameters><dcscor:item xsi:type="dcsset:SettingsParameterValue"><dcscor:use>true</dcscor:use><dcscor:parameter>НачалоПериода</dcscor:parameter><dcscor:value xsi:type="xs:dateTime">1900-01-01T00:00:00</dcscor:value><dcsset:viewMode>QuickAccess</dcsset:viewMode><dcsset:userSettingID>cf566b48-40e9-44e7-ae80-469d2f824b4b</dcsset:userSettingID></dcscor:item><dcscor:item xsi:type="dcsset:SettingsParameterValue"><dcscor:use>true</dcscor:use><dcscor:parameter>КонецПериода</dcscor:parameter><dcscor:value xsi:type="xs:dateTime">2999-12-31T00:00:00</dcscor:value><dcsset:viewMode>QuickAccess</dcsset:viewMode><dcsset:userSettingID>dfd176f1-3e72-4cff-ba5d-63bbb332c650</dcsset:userSettingID></dcscor:item></dcsset:dataParameters>
 			<dcsset:item xsi:type="dcsset:StructureItemGroup">
 				<dcsset:order>
 					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
