@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdclass:Catalog xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="013d3809-cd27-42bb-9bfc-42e6983ad610">
+  <producedTypes>
+    <objectType typeId="89ae4a4e-d12e-4115-8294-e02dd9bfa807" valueTypeId="e5cdce07-c7b0-457c-8ca6-872babe5047d" />
+    <refType typeId="c94890c5-273e-4f7c-a21e-b22f371746e6" valueTypeId="e51fc845-80a7-447e-89ae-e17c82278ee4" />
+    <selectionType typeId="d20bcc88-9374-4145-a00a-06edf684f427" valueTypeId="ba1a52d2-6c65-429c-a6ed-680afca36235" />
+    <listType typeId="1eb301be-024b-4d8a-9efc-d1e8743a2dad" valueTypeId="73c9a68b-ff77-454e-a49f-158dfb3b2e5e" />
+    <managerType typeId="82e8deca-330a-43c1-a05c-01132c33dc10" valueTypeId="b2fb4709-515d-4c5e-9c6f-2937b2aec421" />
+  </producedTypes>
+  <name>Сотрудники</name>
+  <synonym>
+    <key>en</key>
+    <value>Сотрудники</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.Сотрудники.StandardAttribute.Code</inputByString>
+  <inputByString>Catalog.Сотрудники.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>100</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <attributes uuid="0fcd8cc4-510c-480b-bbdd-f5dd7873bfcc">
+    <name>Должность</name>
+    <synonym>
+      <key>en</key>
+      <value>Должность</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+  </attributes>
+  <attributes uuid="7f3d4f82-ebdb-4bb0-bc12-ad8e2c6db897">
+    <name>Телефон</name>
+    <synonym>
+      <key>en</key>
+      <value>Телефон</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>30</length>
+      </stringQualifiers>
+    </type>
+  </attributes>
+  <attributes uuid="4297a1b4-d0fd-4268-848c-59e75318c5c0">
+    <name>Email</name>
+    <synonym>
+      <key>en</key>
+      <value>Email</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+  </attributes>
+</mdclass:Catalog>
