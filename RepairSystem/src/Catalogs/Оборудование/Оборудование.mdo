@@ -82,4 +82,12 @@
       </dateQualifiers>
     </type>
   </attributes>
+  <objectPresentation>
+    <key>en</key>
+    <value>Оборудование</value>
+  </objectPresentation>
+  <listPresentation>
+    <key>en</key>
+    <value>Оборудование</value>
+  </listPresentation>
 </mdclass:Catalog>

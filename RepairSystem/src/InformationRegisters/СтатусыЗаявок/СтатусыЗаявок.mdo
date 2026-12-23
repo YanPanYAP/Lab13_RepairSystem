@@ -61,4 +61,26 @@
       <types>CatalogRef.Сотрудники</types>
     </type>
   </resources>
+  <recordPresentation>
+    <key>en</key>
+    <value>Состояние заявки</value>
+  </recordPresentation>
+  <listPresentation>
+    <key>en</key>
+    <value>История статусов заявок</value>
+  </listPresentation>
+  <resources uuid="acbdfa24-67ef-48dc-a0cf-4f2893f1d1ee">
+    <name>ПорядокСобытия</name>
+    <synonym>
+      <key>en</key>
+      <value>Порядок события</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>0</scale>
+      </numberQualifiers>
+    </type>
+  </resources>
 </mdclass:InformationRegister>

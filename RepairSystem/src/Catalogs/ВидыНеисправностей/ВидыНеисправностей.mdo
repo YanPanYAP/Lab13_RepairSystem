@@ -57,4 +57,12 @@
       </numberQualifiers>
     </type>
   </attributes>
+  <objectPresentation>
+    <key>en</key>
+    <value>ВидыНеисправностей</value>
+  </objectPresentation>
+  <listPresentation>
+    <key>en</key>
+    <value>ВидыНеисправностей</value>
+  </listPresentation>
 </mdclass:Catalog>

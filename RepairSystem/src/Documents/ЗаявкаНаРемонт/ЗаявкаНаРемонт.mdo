@@ -137,4 +137,26 @@
       </dateQualifiers>
     </type>
   </attributes>
+  <objectPresentation>
+    <key>en</key>
+    <value>Заявка на ремонт</value>
+  </objectPresentation>
+  <listPresentation>
+    <key>en</key>
+    <value>Заявки на ремонт</value>
+  </listPresentation>
+  <attributes uuid="3606c978-e60c-4c85-9bf7-e71d5a80ccc6">
+    <name>Comment</name>
+    <synonym>
+      <key>en</key>
+      <value>Комментарий</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>0</length>
+      </stringQualifiers>
+    </type>
+    <multiLine>true</multiLine>
+  </attributes>
 </mdclass:Document>

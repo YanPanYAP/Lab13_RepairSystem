@@ -1,18 +1,22 @@
+#If Server Or ExternalConnection Then
+
+#Region EventHandlers
+
 Procedure Posting(Cancel, Mode)
     If Not ValueIsFilled(Оборудование) Or Not ValueIsFilled(ВидНеисправности)
         Or Not ValueIsFilled(Исполнитель) Or Not ValueIsFilled(Статус) Then
-        Message("Заполните оборудование, неисправность, исполнителя и статус.");
+        ShowValidationError(NStr("en = 'Заполните оборудование, неисправность, исполнителя и статус.'"), "Оборудование");
         Cancel = True;
         Return;
     EndIf;
     If СтоимостьРемонта < 0 Then
-        Message("Стоимость не может быть отрицательной.");
+        ShowValidationError(NStr("en = 'Стоимость не может быть отрицательной.'"), "СтоимостьРемонта");
         Cancel = True;
         Return;
     EndIf;
     If ValueIsFilled(ДатаНачала) And ValueIsFilled(ДатаЗавершения)
         And ДатаЗавершения < ДатаНачала Then
-        Message("Дата завершения раньше начала ремонта.");
+        ShowValidationError(NStr("en = 'Дата завершения раньше начала ремонта.'"), "ДатаЗавершения");
         Cancel = True;
         Return;
     EndIf;
@@ -20,7 +24,7 @@ Procedure Posting(Cancel, Mode)
     RegisterRecords.ВремяВыполненияЗаявок.Clear();
     If Статус = Enums.СтатусыРемонта.Выполнена Then
         If Not ValueIsFilled(ДатаНачала) Or Not ValueIsFilled(ДатаЗавершения) Then
-            Message("Для завершения ремонта заполните обе даты.");
+            ShowValidationError(NStr("en = 'Для завершения ремонта заполните обе даты.'"), "ДатаНачала");
             Cancel = True;
             Return;
         EndIf;
@@ -29,28 +33,61 @@ Procedure Posting(Cancel, Mode)
         Record.Исполнитель = Исполнитель;
         Record.ВремяВЧасах = Round((ДатаЗавершения - ДатаНачала) / 3600, 2);
     EndIf;
-    RecordStatusHistory();
+    RecordStatusHistory(Cancel);
 EndProcedure
 
-Procedure RecordStatusHistory()
+#EndRegion
+
+#Region Private
+
+Procedure RecordStatusHistory(Cancel)
+    // Posting runs in a transaction. Serialize history reads and writes per request.
+    HistoryLock = New DataLock;
+    LockItem = HistoryLock.Add("InformationRegister.СтатусыЗаявок");
+    LockItem.SetValue("Заявка", Ref);
+    LockItem.Mode = DataLockMode.Exclusive;
+    Try
+        HistoryLock.Lock();
+    Except
+        ShowValidationError(NStr("en = 'Не удалось заблокировать историю заявки. Повторите проведение.'"), "Статус");
+        Cancel = True;
+        Return;
+    EndTry;
+
+    NextEventOrder = 1;
     Query = New Query;
     Query.Text = "SELECT FIRST 1
-    | History.Статус AS Status, History.Исполнитель AS Employee
+    | History.Статус AS Status, History.Исполнитель AS Employee,
+    | History.ПорядокСобытия AS EventOrder
     |FROM InformationRegister.СтатусыЗаявок AS History
     |WHERE History.Заявка = &Request
-    |ORDER BY History.Period DESC";
+    |ORDER BY History.ПорядокСобытия DESC, History.Period DESC, History.Событие DESC";
     Query.SetParameter("Request", Ref);
     Selection = Query.Execute().Select();
     If Selection.Next() Then
         If Selection.Status = Статус And Selection.Employee = Исполнитель Then
             Return;
         EndIf;
+        NextEventOrder = Selection.EventOrder + 1;
     EndIf;
     Record = InformationRegisters.СтатусыЗаявок.CreateRecordManager();
-    Record.Period = CurrentDate();
+    Record.Period = CurrentSessionDate();
     Record.Заявка = Ref;
     Record.Событие = String(New UUID);
+    Record.ПорядокСобытия = NextEventOrder;
     Record.Статус = Статус;
     Record.Исполнитель = Исполнитель;
     Record.Write();
 EndProcedure
+
+Procedure ShowValidationError(Text, FieldName)
+    Notification = New UserMessage;
+    Notification.Text = Text;
+    Notification.Field = FieldName;
+    Notification.SetData(ThisObject);
+    Notification.Message();
+EndProcedure
+
+#EndRegion
+
+#EndIf

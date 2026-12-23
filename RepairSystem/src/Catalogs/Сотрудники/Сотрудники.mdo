@@ -69,4 +69,12 @@
       </stringQualifiers>
     </type>
   </attributes>
+  <objectPresentation>
+    <key>en</key>
+    <value>Сотрудники</value>
+  </objectPresentation>
+  <listPresentation>
+    <key>en</key>
+    <value>Сотрудники</value>
+  </listPresentation>
 </mdclass:Catalog>
