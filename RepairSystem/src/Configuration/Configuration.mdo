@@ -38,4 +38,8 @@
     </synonym>
     <languageCode>en</languageCode>
   </languages>
+  <subsystems>Subsystem.Ремонт</subsystems>
+  <catalogs>Catalog.ВидыНеисправностей</catalogs>
+  <catalogs>Catalog.Оборудование</catalogs>
+  <catalogs>Catalog.Сотрудники</catalogs>
 </mdclass:Configuration>

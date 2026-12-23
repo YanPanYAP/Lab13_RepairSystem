@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="7b21d06f-9d89-4f5c-bc4a-5f1ec65f349b">
+  <name>Ремонт</name>
+  <synonym>
+    <key>en</key>
+    <value>Ремонт</value>
+  </synonym>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <content>Catalog.Оборудование</content>
+  <content>Catalog.ВидыНеисправностей</content>
+  <content>Catalog.Сотрудники</content>
+</mdclass:Subsystem>

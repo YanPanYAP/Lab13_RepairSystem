@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdclass:Catalog xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="741bd105-a6e4-440b-b96f-a6530a3ee8b6">
+  <producedTypes>
+    <objectType typeId="5b03ed56-4161-4122-940f-943f0cedd39d" valueTypeId="37a092e9-c791-4f4b-a4f8-3dcd669fe225" />
+    <refType typeId="78e4f556-84e3-4560-b441-72e55a6ee55c" valueTypeId="b7a6d8d8-9067-4539-a142-ab09f1c59e48" />
+    <selectionType typeId="e20dbcec-892a-430a-a943-06d690da5b15" valueTypeId="6458335d-a6e8-48d7-b4a4-d4aba19ee9ec" />
+    <listType typeId="aa72c007-14cf-4834-ab38-d2b906a4e5ed" valueTypeId="3ecce9e0-7ef8-4dc3-9e0d-cd027d8d92dd" />
+    <managerType typeId="92dbc953-a0f3-4a3c-ae5b-6fb4572c2347" valueTypeId="e333daa0-e384-4fb9-b73c-ae79d1c9d3c0" />
+  </producedTypes>
+  <name>ВидыНеисправностей</name>
+  <synonym>
+    <key>en</key>
+    <value>ВидыНеисправностей</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.ВидыНеисправностей.StandardAttribute.Code</inputByString>
+  <inputByString>Catalog.ВидыНеисправностей.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>100</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <attributes uuid="c0a07abe-9d36-4bf0-aaa9-ab34c3d4a9bc">
+    <name>Описание</name>
+    <synonym>
+      <key>en</key>
+      <value>Описание</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>250</length>
+      </stringQualifiers>
+    </type>
+  </attributes>
+  <attributes uuid="9ee1a47f-e90d-44ee-9f11-a15326b940c4">
+    <name>НормативноеВремя</name>
+    <synonym>
+      <key>en</key>
+      <value>НормативноеВремя</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <scale>2</scale>
+      </numberQualifiers>
+    </type>
+  </attributes>
+</mdclass:Catalog>

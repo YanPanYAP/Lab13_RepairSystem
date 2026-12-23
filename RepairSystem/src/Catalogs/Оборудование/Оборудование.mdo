@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdclass:Catalog xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a83cac7f-e82b-4d51-b98e-5c990b04dcfb">
+  <producedTypes>
+    <objectType typeId="9dcd179c-e393-49d9-a2e8-84df9a7f2c0e" valueTypeId="5d66f216-5950-43fe-a555-1da66e59c0df" />
+    <refType typeId="9a9c64d8-b79c-4b51-ad52-75e8ad6ff352" valueTypeId="43c305ea-bebe-44f2-9187-9bd47c930ba3" />
+    <selectionType typeId="8adee4b8-93b0-416f-8bd6-f5b2c513206a" valueTypeId="3b3c4632-ecac-4e0f-b6f6-c99adff62541" />
+    <listType typeId="c9b4aba6-c7d7-43dc-b96e-10bf7cd2c065" valueTypeId="80ae3cba-4cfa-461d-a8cc-eeb8d77df408" />
+    <managerType typeId="c85a3069-f31b-417b-ac21-d57822ea838c" valueTypeId="7e9e5de9-e196-47f8-a1ec-9f5f5c3add8e" />
+  </producedTypes>
+  <name>Оборудование</name>
+  <synonym>
+    <key>en</key>
+    <value>Оборудование</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.Оборудование.StandardAttribute.Code</inputByString>
+  <inputByString>Catalog.Оборудование.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>100</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <attributes uuid="c08f1595-c435-4273-8b24-83838a8c4077">
+    <name>ИнвентарныйНомер</name>
+    <synonym>
+      <key>en</key>
+      <value>ИнвентарныйНомер</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>20</length>
+      </stringQualifiers>
+    </type>
+  </attributes>
+  <attributes uuid="44222053-8573-4dc1-97ad-dc8238445f04">
+    <name>Модель</name>
+    <synonym>
+      <key>en</key>
+      <value>Модель</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+  </attributes>
+  <attributes uuid="6752197b-0bee-4945-97ee-c570f8224999">
+    <name>Производитель</name>
+    <synonym>
+      <key>en</key>
+      <value>Производитель</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+  </attributes>
+  <attributes uuid="bf0aa3d3-2e82-412f-aec5-37f1aa7f08d6">
+    <name>ДатаПокупки</name>
+    <synonym>
+      <key>en</key>
+      <value>ДатаПокупки</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+  </attributes>
+</mdclass:Catalog>
