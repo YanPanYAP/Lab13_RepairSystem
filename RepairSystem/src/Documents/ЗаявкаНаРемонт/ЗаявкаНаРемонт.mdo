@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdclass:Document xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="8215dfb4-a38a-4dbe-9afe-678311400732">
+  <producedTypes>
+    <objectType typeId="4b703203-8937-473e-a9d6-9260545a483b" valueTypeId="a2470fdc-7c28-451e-bf13-8ddd86d78328" />
+    <refType typeId="eef3a095-cd2c-451c-8600-ce450c78228f" valueTypeId="b59f3f9f-d191-487c-b140-77f493f65293" />
+    <selectionType typeId="26568ffa-70b6-4fe7-b19f-ce133e375ae5" valueTypeId="e376515e-715b-4d19-b3fa-dd96597f61bc" />
+    <listType typeId="478e61f3-5f60-49a3-b6d0-72262161b0e5" valueTypeId="0f294364-35cd-482f-b084-83fda8a8ff7b" />
+    <managerType typeId="1508862a-4c37-4e1c-a4c5-18c20bd74d99" valueTypeId="17d2e18b-7ff1-4230-bb9c-4fd80b8e3909" />
+  </producedTypes>
+  <name>ЗаявкаНаРемонт</name>
+  <synonym>
+    <key>en</key>
+    <value>ЗаявкаНаРемонт</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <numberType>String</numberType>
+  <numberLength>9</numberLength>
+  <numberAllowedLength>Variable</numberAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <posting>Allow</posting>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <attributes uuid="c8c6d469-e07f-49f4-8068-db0b4b389bbd">
+    <name>Оборудование</name>
+    <synonym>
+      <key>en</key>
+      <value>Оборудование</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Оборудование</types>
+    </type>
+  </attributes>
+  <attributes uuid="8c50f766-011b-4fd3-aa29-517e94b75000">
+    <name>ВидНеисправности</name>
+    <synonym>
+      <key>en</key>
+      <value>ВидНеисправности</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.ВидыНеисправностей</types>
+    </type>
+  </attributes>
+  <attributes uuid="dcfce142-b657-4e53-bf37-b4a2d610cc86">
+    <name>Исполнитель</name>
+    <synonym>
+      <key>en</key>
+      <value>Исполнитель</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Сотрудники</types>
+    </type>
+  </attributes>
+  <attributes uuid="f34ed2c8-a213-474c-ae50-333d3a2e3ceb">
+    <name>ОписаниеПроблемы</name>
+    <synonym>
+      <key>en</key>
+      <value>ОписаниеПроблемы</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+  </attributes>
+  <attributes uuid="f61a351f-a886-4b0f-b784-7613c5df1fdd">
+    <name>Статус</name>
+    <synonym>
+      <key>en</key>
+      <value>Статус</value>
+    </synonym>
+    <type>
+      <types>EnumRef.СтатусыРемонта</types>
+    </type>
+  </attributes>
+  <attributes uuid="f8fad83a-fa6c-40dc-9abf-8cd12feed3c9">
+    <name>ДатаНачала</name>
+    <synonym>
+      <key>en</key>
+      <value>ДатаНачала</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+  </attributes>
+  <attributes uuid="931fd6a4-c91e-44e2-908d-130888f16ea3">
+    <name>ДатаЗавершения</name>
+    <synonym>
+      <key>en</key>
+      <value>ДатаЗавершения</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+  </attributes>
+  <attributes uuid="ffba33e1-a0c9-4bb2-93f1-a3cd5bc11b90">
+    <name>СтоимостьРемонта</name>
+    <synonym>
+      <key>en</key>
+      <value>СтоимостьРемонта</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>2</scale>
+      </numberQualifiers>
+    </type>
+  </attributes>
+</mdclass:Document>
