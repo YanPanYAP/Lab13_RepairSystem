@@ -42,6 +42,8 @@
   <catalogs>Catalog.ВидыНеисправностей</catalogs>
   <catalogs>Catalog.Оборудование</catalogs>
   <catalogs>Catalog.Сотрудники</catalogs>
-  <enums>Enum.СтатусыРемонта</enums>
   <documents>Document.ЗаявкаНаРемонт</documents>
+  <enums>Enum.СтатусыРемонта</enums>
+  <informationRegisters>InformationRegister.СтатусыЗаявок</informationRegisters>
+  <informationRegisters>InformationRegister.ВремяВыполненияЗаявок</informationRegisters>
 </mdclass:Configuration>

@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdclass:InformationRegister xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="68c9207a-42a8-441e-9abb-e1be5e214e65">
+  <producedTypes>
+    <selectionType typeId="1ffac11a-2de5-4abf-9d1e-303f7441101f" valueTypeId="b3162adf-bfbc-4b96-b6e8-21601471d581" />
+    <listType typeId="e10dca1a-79c8-405c-a5fd-a018737f64cb" valueTypeId="12db71b4-f45b-4844-8928-77f3edf2e3bc" />
+    <managerType typeId="740ecf9d-7822-4c30-ac30-a5b6aa24bbc4" valueTypeId="f5517e80-b19d-4e78-a220-2a96b22aaf73" />
+    <recordSetType typeId="45ee5818-f37a-4a36-8e0c-bab7440532fc" valueTypeId="df6e38e3-711d-4d92-96d5-b51204150be7" />
+    <recordKeyType typeId="c55aa321-9c91-4741-8318-c2ea25b8073e" valueTypeId="00d3f011-6e9c-44f7-8ad9-2e64dffa465b" />
+    <recordType typeId="2da4c46e-c00a-4f62-8428-7aa4d8e64e29" valueTypeId="000270a2-a6de-4f51-b332-4957d0818c68" />
+    <recordManagerType typeId="9cbc9c5d-9755-4679-8872-ee625f19d8f8" valueTypeId="5ea7a7ea-e119-4c06-8ddf-56c1f1987e79" />
+  </producedTypes>
+  <name>СтатусыЗаявок</name>
+  <synonym>
+    <key>en</key>
+    <value>Статусы заявок</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <informationRegisterPeriodicity>Second</informationRegisterPeriodicity>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <dimensions uuid="dfb3d104-81ee-43b0-a89f-0168c1e26b44">
+    <name>Заявка</name>
+    <synonym>
+      <key>en</key>
+      <value>Заявка</value>
+    </synonym>
+    <type>
+      <types>DocumentRef.ЗаявкаНаРемонт</types>
+    </type>
+  </dimensions>
+  <dimensions uuid="c664bfa4-afad-4c58-ba72-0612928ff989">
+    <name>Событие</name>
+    <synonym>
+      <key>en</key>
+      <value>Событие</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+  </dimensions>
+  <resources uuid="0ed900e3-c395-41aa-8073-66c58e5c84d8">
+    <name>Статус</name>
+    <synonym>
+      <key>en</key>
+      <value>Статус</value>
+    </synonym>
+    <type>
+      <types>EnumRef.СтатусыРемонта</types>
+    </type>
+  </resources>
+  <resources uuid="e2c05183-99e2-4803-97d7-6bcccc6f4790">
+    <name>Исполнитель</name>
+    <synonym>
+      <key>en</key>
+      <value>Исполнитель</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Сотрудники</types>
+    </type>
+  </resources>
+</mdclass:InformationRegister>
