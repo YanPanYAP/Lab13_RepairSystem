@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdclass:Enum xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="2a03e6f8-aad6-4ea5-8b68-6f45a29ed043">
+  <producedTypes>
+    <refType typeId="7c81aaa1-1fa4-451c-b517-1bd94a111698" valueTypeId="026d9289-3e31-46d0-b128-9859a5be8f16" />
+    <listType typeId="66dd25cc-6fc9-46ff-ac4c-624a1cfe708d" valueTypeId="b18f97c5-7132-4c22-b5ca-ebf12558322a" />
+    <managerType typeId="6c802dda-cfad-432f-9b17-2c22cbe859a6" valueTypeId="2835f620-f58d-4200-9b54-d4927637ea4c" />
+  </producedTypes>
+  <name>ПриоритетыЗаявок</name>
+  <synonym>
+    <key>en</key>
+    <value>ПриоритетыЗаявок</value>
+  </synonym>
+  <enumValues uuid="1f390cac-5bbc-48ea-b5d6-1f77e2ece1c5">
+    <name>Низкий</name>
+    <synonym>
+      <key>en</key>
+      <value>Низкий</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="d7dee40c-664c-4d4e-98be-d95711844c2a">
+    <name>Обычный</name>
+    <synonym>
+      <key>en</key>
+      <value>Обычный</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="c330ea33-ffbe-4dbf-a6b1-4d81207b597e">
+    <name>Высокий</name>
+    <synonym>
+      <key>en</key>
+      <value>Высокий</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="d0f48fd1-e4df-4be3-9623-78c5845ba4a7">
+    <name>Критический</name>
+    <synonym>
+      <key>en</key>
+      <value>Критический</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>
