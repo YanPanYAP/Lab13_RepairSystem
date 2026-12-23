@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="57a3107c-ebfa-4d38-80d3-2b1deab5579e">
+  <producedTypes>
+    <objectType typeId="7f92bd15-ef65-4b6e-b1de-195fc29ab4fb" valueTypeId="e6b79ae1-069c-4445-8610-7e335944ad3a" />
+    <managerType typeId="d9d49801-5ec6-4e1e-bd72-28c63d0a5466" valueTypeId="1235c63e-cbc3-4748-8b7d-bc7a329b9523" />
+  </producedTypes>
+  <name>ПросроченныеЗаявки</name>
+  <synonym>
+    <key>en</key>
+    <value>Просроченные заявки</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <templates uuid="2782ed5a-f75d-4246-88c4-5d33b5f603f5">
+    <name>ОсновнаяСхемаКомпоновкиДанных</name>
+    <synonym>
+      <key>en</key>
+      <value>Основная схема компоновки данных</value>
+    </synonym>
+    <templateType>DataCompositionSchema</templateType>
+  </templates>
+  <mainDataCompositionSchema>Report.ПросроченныеЗаявки.Template.ОсновнаяСхемаКомпоновкиДанных</mainDataCompositionSchema>
+</mdclass:Report>

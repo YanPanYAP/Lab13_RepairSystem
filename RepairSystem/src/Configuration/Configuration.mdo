@@ -48,5 +48,7 @@
   <informationRegisters>InformationRegister.ВремяВыполненияЗаявок</informationRegisters>
   <informationRegisters>InformationRegister.СтатусыЗаявок</informationRegisters>
   <reports>Report.РейтингНеисправностей</reports>
-  <version>1.0.0.0</version>
+  <version>1.1.0.0</version>
+  <enums>Enum.ПриоритетыЗаявок</enums>
+  <reports>Report.ПросроченныеЗаявки</reports>
 </mdclass:Configuration>

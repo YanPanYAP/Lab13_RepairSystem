@@ -114,4 +114,27 @@
     </type>
   </attributes>
   <registerRecords>InformationRegister.ВремяВыполненияЗаявок</registerRecords>
+  <attributes uuid="56261965-611e-4e83-8918-70ac133cce68">
+    <name>Приоритет</name>
+    <synonym>
+      <key>en</key>
+      <value>Приоритет</value>
+    </synonym>
+    <type>
+      <types>EnumRef.ПриоритетыЗаявок</types>
+    </type>
+  </attributes>
+  <attributes uuid="f71a9094-9cfb-4db9-88a4-b30cc2b5dedb">
+    <name>ПлановаяДатаЗавершения</name>
+    <synonym>
+      <key>en</key>
+      <value>ПлановаяДатаЗавершения</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+  </attributes>
 </mdclass:Document>

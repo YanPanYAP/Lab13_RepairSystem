@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>DataSource1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery"><name>DataSet1</name><field xsi:type="DataSetFieldField"><dataPath>Номер</dataPath><field>Номер</field></field><field xsi:type="DataSetFieldField"><dataPath>Оборудование</dataPath><field>Оборудование</field></field><field xsi:type="DataSetFieldField"><dataPath>Исполнитель</dataPath><field>Исполнитель</field></field><field xsi:type="DataSetFieldField"><dataPath>Приоритет</dataPath><field>Приоритет</field></field><field xsi:type="DataSetFieldField"><dataPath>Статус</dataPath><field>Статус</field></field><field xsi:type="DataSetFieldField"><dataPath>СрокРемонта</dataPath><field>СрокРемонта</field></field><dataSource>DataSource1</dataSource><query>SELECT R.Number AS Номер, R.Оборудование AS Оборудование, R.Исполнитель AS Исполнитель, R.Приоритет AS Приоритет, R.Статус AS Статус, R.ПлановаяДатаЗавершения AS СрокРемонта FROM Document.ЗаявкаНаРемонт AS R WHERE R.Posted AND R.ПлановаяДатаЗавершения &lt; &amp;ДатаПроверки AND R.ПлановаяДатаЗавершения &lt;> DATETIME(1,1,1) AND R.Статус &lt;> VALUE(Enum.СтатусыРемонта.Выполнена) AND R.Статус &lt;> VALUE(Enum.СтатусыРемонта.Отменена) ORDER BY СрокРемонта</query></dataSet>
+	<parameter><name>ДатаПроверки</name><valueType><v8:Type>xs:dateTime</v8:Type></valueType><expression>CurrentDate()</expression></parameter><settingsVariant>
+		<dcsset:name>Default</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Default</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Номер</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Оборудование</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Исполнитель</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Приоритет</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Статус</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>СрокРемонта</dcsset:field></dcsset:item></dcsset:selection><dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
